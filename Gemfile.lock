@@ -63,7 +63,6 @@ PATH
       jquery-mjs-nestedSortable-rails
       jquery-rails (>= 2.1)
       jquery-ui-rails
-      paperclip
       paperclip-i18n
       rails (>= 5.0, < 6.1)
 
@@ -320,6 +319,7 @@ DEPENDENCIES
   guard
   guard-rspec
   mysql2
+  paperclip
   passenger
   puma
   rails-controller-testing

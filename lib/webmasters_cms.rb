@@ -25,5 +25,13 @@ require 'webmasters_cms/extensions/routing'
 require 'jquery-rails' unless defined? Jquery::Rails
 require 'jquery-ui-rails' unless defined? Jquery::Ui
 require 'jquery/mjs/nestedSortable/rails' unless defined? Jquery::Mjs::NestedSortable::Rails::Engine
-require 'paperclip' unless defined? Paperclip
+
+# kt-paperclip and paperclip are both loaded as 'paperclip'; the application chooses one.
+begin
+  require 'paperclip' unless defined? Paperclip
+rescue LoadError => e
+  raise unless e.path == 'paperclip'
+
+  raise LoadError, "webmasters_cms needs Paperclip: add 'kt-paperclip' (the maintained fork) or 'paperclip' to your Gemfile"
+end
 require 'paperclip-i18n' unless defined? PaperclipI18n
