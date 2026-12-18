@@ -1,6 +1,8 @@
 class WebmastersCms::ActiveLanguage < WebmastersCms::ApplicationRecord
   validates :code, uniqueness: {case_sensitive: true}, presence: true
 
+  # config/languages.json: by Phil Teare, using Wikipedia data. Plain JSON without comments: json
+  # 2.21 warns about comments, json 3.0 refuses them.
   AVAILABLE_LANGUAGES = ActiveSupport::JSON.decode(File.read(
     ::WebmastersCms::Engine.root.join("config", "languages.json")))
 
