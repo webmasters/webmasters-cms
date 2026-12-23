@@ -1,3 +1,17 @@
+// jquery.mjs.nestedSortable (1.3.5, 2012) replaces sortable's _mouseDrag with a copy of its time. Since
+// 1.13 jQuery UI sets there in which direction the item is dragged, and reads it below.
+jQuery(function($) {
+  var sortable = $.ui.sortable.prototype;
+
+  $.mjs.nestedSortable.prototype._intersectsWithPointer = function() {
+    this.dragDirection = {
+      vertical: this._getDragVerticalDirection(),
+      horizontal: this._getDragHorizontalDirection()
+    };
+    return sortable._intersectsWithPointer.apply(this, arguments);
+  };
+});
+
 jQuery(function($) {
   $(document).on('click', '.tree_notice', function(event) {
     $('.tree_notice').hide();
